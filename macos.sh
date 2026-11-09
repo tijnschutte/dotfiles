@@ -24,6 +24,11 @@ defaults write com.apple.spaces spans-displays -bool true
 # Clicking the wallpaper doesn't sweep all windows away (Sonoma+ default does).
 defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false
 
+# Fast key repeat, for holding j/k in nvim: 30 ms per repeat after a 225 ms hold, the
+# fastest values System Settings offers (defaults: 90 ms after 375 ms). Needs a logout.
+defaults write NSGlobalDomain KeyRepeat -int 2
+defaults write NSGlobalDomain InitialKeyRepeat -int 15
+
 # Snappier windows: no open/zoom animation, near-instant sheet resize.
 defaults write NSGlobalDomain NSAutomaticWindowAnimationsEnabled -bool false
 defaults write NSGlobalDomain NSWindowResizeTime -float 0.001

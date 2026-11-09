@@ -231,6 +231,7 @@ vim.keymap.set('n', 'C', '"_C')
 vim.keymap.set('n', '<leader>a', 'ggVG', { desc = 'Select [A]ll' })
 
 vim.keymap.set('n', '<leader>rw', [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], { desc = '[R]eplace [W]ord under cursor' })
+vim.keymap.set('x', '<leader>rw', [[y:%s/\V<C-r>"/<C-r>"/gI<Left><Left><Left>]], { desc = '[R]eplace selection' })
 
 -- Neovim maps `K` to hover by default; remap it only to cap the popup size.
 -- The border comes from 'winborder' above.
@@ -869,6 +870,11 @@ require('lazy').setup({
         python = { 'ruff_format' },
         go = { 'goimports', 'gofumpt' },
         markdown = { 'prettier' },
+      },
+      formatters = {
+        -- Prettier skips anything in .gitignore by default, so gitignored files
+        -- (scratch notes) silently stopped formatting. Only honour .prettierignore.
+        prettier = { prepend_args = { '--ignore-path', '.prettierignore' } },
       },
     },
   },

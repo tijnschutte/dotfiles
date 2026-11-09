@@ -16,3 +16,12 @@ end)
 
 -- No trailing-space highlight here: prettier strips trailing spaces on save anyway.
 vim.b.minitrailspace_disable = true
+
+-- `b` wraps in ** (bold): visual `Sb`, or `ysiwb` for a word. Overrides the
+-- default `b` = `)` alias in markdown buffers only.
+pcall(function()
+  require('nvim-surround').buffer_setup {
+    aliases = { b = false },
+    surrounds = { b = { add = { '**', '**' } } },
+  }
+end)
