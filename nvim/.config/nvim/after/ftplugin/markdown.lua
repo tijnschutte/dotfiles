@@ -13,3 +13,6 @@ vim.keymap.set('n', '<leader>mp', '<cmd>RenderMarkdown preview<cr>', { buffer = 
 pcall(function()
   require('which-key').add { { '<leader>m', group = '[M]arkdown', buffer = 0 } }
 end)
+
+-- No trailing-space highlight here: prettier strips trailing spaces on save anyway.
+vim.b.minitrailspace_disable = true
