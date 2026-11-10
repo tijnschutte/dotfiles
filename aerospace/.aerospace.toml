@@ -175,3 +175,8 @@ run = 'layout floating'
 [[on-window-detected]]
 if.app-id = 'com.apple.ColorSyncUtility'
 run = 'layout floating'
+
+# Wispr Flow's invisible "Status" overlay otherwise takes a tile slot
+[[on-window-detected]]
+if.app-id = 'com.electron.wispr-flow'
+run = 'layout floating'
