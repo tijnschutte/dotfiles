@@ -1188,6 +1188,8 @@ vim.api.nvim_create_autocmd('ColorScheme', {
     -- Float popup titles (e.g. the explorer's "new file" prompt) default
     -- to a dim gray that's illegible over the transparent background. Brighten + bold them.
     vim.api.nvim_set_hl(0, 'FloatTitle', { fg = '#c0caf5', bold = true, bg = 'none' })
+    -- Snacks dims untracked files with the same gray as gitignored ones. Make new files green.
+    vim.api.nvim_set_hl(0, 'SnacksPickerGitStatusUntracked', { link = 'Added' })
   end,
 })
 
