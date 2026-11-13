@@ -2,30 +2,29 @@
 
 source "$CONFIG_DIR/colors.sh"
 
-CORES=$(sysctl -n hw.ncpu)
-CPU=$(ps -A -o %cpu | awk -v c="$CORES" '{s+=$1} END {printf "%.0f", s/c}')
+# ps reports %cpu per core, so the sum is divided by the core count.
+CPU=$(ps -A -o %cpu | awk -v c="$(sysctl -n hw.ncpu)" '{s+=$1} END {printf "%.0f", s/c}')
 sketchybar --set "$NAME" label="${CPU}%"
 
-# Populate popup with top 5 CPU-consuming processes
-sketchybar --remove '/cpu\.proc\..*/' 2>/dev/null
+# Build the popup only when it is opened, not on every poll.
+[ "$SENDER" = "mouse.clicked" ] || exit 0
 
+# Top 5 CPU-consuming processes. awk reads ps to the end: `head` closed the pipe early
+# and every run logged "ps: stdout: Broken pipe".
+args=(--set "$NAME" popup.drawing=toggle --remove '/cpu\.proc\..*/')
 INDEX=0
-while IFS= read -r line; do
-  [ -z "$line" ] && continue
-  PROC_CPU=$(echo "$line" | awk '{print $1}')
-  PROC_NAME=$(echo "$line" | awk '{print $2}')
-
-  sketchybar --add item "cpu.proc.$INDEX" popup.cpu \
-             --set "cpu.proc.$INDEX" \
-               icon="$PROC_NAME" \
-               icon.font="Hack Nerd Font:Regular:13.0" \
-               icon.color=$FG \
-               icon.padding_left=8 \
-               label="${PROC_CPU}%" \
-               label.font="Hack Nerd Font:Bold:13.0" \
-               label.color=$BLUE \
-               label.padding_right=8 \
-               background.height=26
-
+while read -r PROC_CPU PROC_NAME _; do
+  args+=(--add item "cpu.proc.$INDEX" popup.cpu
+         --set "cpu.proc.$INDEX"
+           icon="$PROC_NAME"
+           icon.font="Hack Nerd Font:Regular:13.0"
+           icon.color="$FG"
+           icon.padding_left=8
+           label="${PROC_CPU}%"
+           label.font="Hack Nerd Font:Bold:13.0"
+           label.color="$BLUE"
+           label.padding_right=8
+           background.height=26)
   INDEX=$((INDEX + 1))
-done <<< "$(ps -Arco %cpu,comm | head -6 | tail -5)"
+done < <(ps -Arco %cpu,comm | awk 'NR > 1 && NR <= 6')
+sketchybar "${args[@]}" 2>/dev/null

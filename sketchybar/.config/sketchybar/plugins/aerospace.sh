@@ -18,16 +18,12 @@ fi
 build_icon_strip() {
   local ws="$1"
   local apps strip=""
-  apps=$(aero list-windows --workspace "$ws" 2>/dev/null | awk -F'|' '{gsub(/^[ \t]+|[ \t]+$/, "", $2); print $2}')
-  if [ -n "$apps" ]; then
-    while IFS= read -r APP; do
-      APP="${APP#"${APP%%[![:space:]]*}"}"
-      APP="${APP%"${APP##*[![:space:]]}"}"
-      [ -z "$APP" ] && continue
-      __icon_map "$APP"
-      strip+=" $icon_result"
-    done <<< "$apps"
-  fi
+  apps=$(aero list-windows --workspace "$ws" --format '%{app-name}' 2>/dev/null)
+  while IFS= read -r APP; do
+    [ -z "$APP" ] && continue
+    __icon_map "$APP"
+    strip+=" $icon_result"
+  done <<< "$apps"
   echo "$strip"
 }
 
@@ -44,7 +40,7 @@ if [ "$WORKSPACE_ID" = "$FOCUSED_WORKSPACE" ]; then
     label.drawing=on \
     label.color=$BG_DARK \
     label="$ICON_STRIP"
-elif echo " $NON_EMPTY " | grep -q " $WORKSPACE_ID "; then
+elif [[ " $NON_EMPTY " == *" $WORKSPACE_ID "* ]]; then
   # Occupied: subtle background with border + app icons
   ICON_STRIP=$(build_icon_strip "$WORKSPACE_ID")
 

@@ -2,10 +2,8 @@
 
 source "$CONFIG_DIR/colors.sh"
 
-# Detect WiFi connection via scutil
-IP_ADDRESS=$(scutil --nwi | grep address | sed 's/.*://' | tr -d ' ' | head -1)
-
-if [ -n "$IP_ADDRESS" ]; then
+# Online when any interface has an address: wifi, or ethernet through the dock
+if scutil --nwi | grep -q address; then
   ICON=󰖩
   COLOR=$BLUE
 else
