@@ -4,5 +4,5 @@
 # so redraw the target workspace ($1) and the focused one ourselves.
 source "$HOME/.config/sketchybar/plugins/aerospace_cli.sh"
 
-sketchybar --trigger "aerospace_workspace_change_$1"
-sketchybar --trigger "aerospace_workspace_change_$(aero list-workspaces --focused 2>/dev/null)"
+sketchybar --trigger "aerospace_workspace_change_$1" \
+  --trigger "aerospace_workspace_change_$(aero list-workspaces --focused 2>/dev/null)"

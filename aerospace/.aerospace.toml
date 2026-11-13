@@ -4,20 +4,11 @@
 # General settings
 start-at-login = true
 
-after-login-command = []
-
-after-startup-command = [
-  'layout tiles horizontal',
-  'exec-and-forget borders'
-]
+after-startup-command = ['exec-and-forget borders']
 
 # On workspace change: see ~/.config/aerospace/on-workspace-change.sh
 exec-on-workspace-change = ['/bin/bash', '-c', '"$HOME"/.config/aerospace/on-workspace-change.sh']
 
-enable-normalization-flatten-containers = true
-enable-normalization-opposite-orientation-for-nested-containers = true
-
-default-root-container-layout = 'tiles'
 default-root-container-orientation = 'horizontal'
 
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
@@ -153,11 +144,7 @@ if.app-id = 'com.1password.1password'
 run = 'layout floating'
 
 [[on-window-detected]]
-if.app-id = 'com.apple.Shortcuts'
-run = 'layout floating'
-
-[[on-window-detected]]
-if.app-id = 'com.apple.AirDrop'
+if.app-id = 'com.apple.shortcuts'
 run = 'layout floating'
 
 [[on-window-detected]]
