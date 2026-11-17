@@ -13,7 +13,8 @@ file's path here states where it lands — no install script decides that.
 | `aerospace` | `~/.aerospace.toml`, `~/.config/aerospace/` | tiling window manager, workspace-change hook |
 | `borders` | `~/.config/borders` | JankyBorders window borders; AeroSpace starts it at login |
 | `starship` | `~/.config/starship.toml` | shell prompt |
-| `zsh` | `~/.zshrc` | shell, Oh My Zsh based |
+| `zsh` | `~/.zshrc` | login shell; starts tmux in Ghostty |
+| `fish` | `~/.config/fish` | shell inside tmux panes |
 | `bat` | `~/.config/bat` | `cat`/man pager theme, also used by delta |
 | `git` | `~/.config/git/config` | delta as git pager; identities stay in untracked `~/.gitconfig` |
 | `btop` | `~/.config/btop` | system monitor; btop rewrites `btop.conf` on exit, so changed settings show up as diffs |
@@ -26,7 +27,7 @@ file's path here states where it lands — no install script decides that.
 git clone git@github.com:tijnschutte/dotfiles.git
 cd dotfiles
 brew bundle   # everything in Brewfile
-stow -t ~ nvim ghostty tmux sketchybar aerospace borders starship zsh zed bat git btop lazygit
+stow -t ~ nvim ghostty tmux sketchybar aerospace borders starship zsh fish zed bat git btop lazygit
 ./macos.sh    # Dock, menu bar, Spaces settings; log out after
 ```
 

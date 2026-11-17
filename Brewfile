@@ -5,7 +5,8 @@ tap "nikitabobko/tap"
 
 brew "stow"
 
-# shell: zsh/.zshrc
+# shell: zsh/.zshrc and fish/.config/fish
+brew "fish"        # tmux panes run it, see tmux/.tmux.conf
 brew "starship"
 brew "eza"
 brew "zoxide"
