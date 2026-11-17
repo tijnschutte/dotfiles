@@ -19,6 +19,7 @@ file's path here states where it lands — no install script decides that.
 | `git` | `~/.config/git/config` | delta as git pager; identities stay in untracked `~/.gitconfig` |
 | `btop` | `~/.config/btop` | system monitor; btop rewrites `btop.conf` on exit, so changed settings show up as diffs |
 | `lazygit` | `~/Library/Application Support/lazygit` | lazygit theme (its macOS config dir) |
+| `claude` | `~/.claude/hooks` | Claude Code hook scripts; `~/.claude/settings.json` stays untracked and calls them |
 | `zed` | `~/.config/zed` | editor, Vim mode; whole directory is linked because Zed saves by rename, which would replace a file symlink |
 
 ## Install
@@ -27,7 +28,7 @@ file's path here states where it lands — no install script decides that.
 git clone git@github.com:tijnschutte/dotfiles.git
 cd dotfiles
 brew bundle   # everything in Brewfile
-stow -t ~ nvim ghostty tmux sketchybar aerospace borders starship zsh fish zed bat git btop lazygit
+stow -t ~ nvim ghostty tmux sketchybar aerospace borders starship zsh fish zed bat git btop lazygit claude
 ./macos.sh    # Dock, menu bar, Spaces settings; log out after
 ```
 
