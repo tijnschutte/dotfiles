@@ -73,11 +73,12 @@ bracket=(
 args=(--bar "${bar[@]}" --default "${default[@]}")
 
 # ── Left: Workspaces ── (each item subscribes to its own event,
-# so only 2 items update per switch instead of 10)
+# so only 2 items update per switch instead of 10; wake and display change
+# redraw all 10, since the bar can come back from those with blank items)
 for sid in 1 2 3 4 5 6 7 8 9 10; do
   args+=(--add event aerospace_workspace_change_"$sid"
          --add item space."$sid" left
-         --subscribe space."$sid" aerospace_workspace_change_"$sid"
+         --subscribe space."$sid" aerospace_workspace_change_"$sid" system_woke display_change
          --set space."$sid" "${space[@]}"
            icon="$sid"
            script="$PLUGIN_DIR/aerospace.sh $sid"

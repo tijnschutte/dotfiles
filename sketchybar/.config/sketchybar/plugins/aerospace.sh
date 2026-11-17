@@ -6,8 +6,10 @@ source "$CONFIG_DIR/plugins/aerospace_cli.sh"
 
 WORKSPACE_ID="$1"
 
-# Always query fresh to avoid race conditions during rapid switching
-FOCUSED_WORKSPACE=$(aero list-workspaces --focused 2>/dev/null)
+# Use the value on-workspace-change.sh sends with the trigger. Asking AeroSpace here can
+# time out while it still handles the switch, and then no workspace shows as focused.
+# Wake, display change and startup send nothing, so ask then.
+FOCUSED_WORKSPACE=${FOCUSED_WORKSPACE:-$(aero list-workspaces --focused 2>/dev/null)}
 
 # Resolve non-empty workspaces: env var from trigger, or query aerospace
 if [ -z "$NON_EMPTY" ]; then
