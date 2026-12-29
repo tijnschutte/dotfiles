@@ -7,7 +7,7 @@
 #   $
 # Modules not listed here never render, so new tools stay off the line until
 # added explicitly. Only listed modules need a table below.
-format = "$directory$git_branch$git_status$conda$python$cmd_duration$line_break$character"
+format = "$directory$git_branch$git_status$python$cmd_duration$line_break$character"
 add_newline = true
 
 [character]
@@ -23,11 +23,6 @@ read_only = " 󰌾"
 # \uF418 is the Nerd Font git-branch glyph, written as an escape so editors
 # that cannot display private-use characters do not silently drop it.
 symbol = "\uF418 "
-
-# Shown by Starship instead of conda's own "(env) " prefix; see ~/.condarc.
-[conda]
-symbol = ""
-format = '([\($environment\)]($style) )'
 
 # Only the venv name, no interpreter version.
 [python]

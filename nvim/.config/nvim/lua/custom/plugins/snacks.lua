@@ -36,7 +36,7 @@ return {
         explorer = {
           hidden = true,
           ignored = true,
-          exclude = { '__pycache__', '__init__.py', '.DS_Store', '*_cache', '.cache' },
+          exclude = { '__pycache__', '.DS_Store', '*_cache', '.cache' },
         },
       },
     },

@@ -39,16 +39,7 @@ alias ll="eza -l --icons --group-directories-first --git"
 alias la="eza -la --icons --group-directories-first --git"
 alias lt="eza --tree --icons --level=2"
 
-# Usage: addalias <name> <command>
-addalias() { echo "alias $1=\"$2\"" >> ~/.zshrc && source ~/.zshrc; }
-
-# conda without `conda init`'s hook, which starts Python on every shell (~0.35s).
-# ~/.condarc has auto_activate_base: false, so the hook did nothing at startup anyway;
-# conda.sh still provides `conda activate`. Re-running `conda init` re-adds the slow block.
-[ -f /opt/homebrew/Caskroom/miniconda/base/etc/profile.d/conda.sh ] && \
-  . /opt/homebrew/Caskroom/miniconda/base/etc/profile.d/conda.sh
-
-# Default python/python3 -> Homebrew 3.11 (when no conda env is active)
+# Default python/python3 -> Homebrew 3.11
 export PATH="/opt/homebrew/opt/python@3.11/libexec/bin:$PATH"
 
 export PATH="$(go env GOPATH)/bin:$PATH"
@@ -66,7 +57,6 @@ if [ -r "$NVM_DIR/alias/default" ]; then
   unset _nvm_default
 fi
 
-alias claude="claude --dangerously-skip-permissions"
 export PATH="$HOME/.local/bin:$PATH"
 
 eval "$(zoxide init zsh)"
@@ -85,7 +75,7 @@ export FZF_DEFAULT_OPTS=" \
 export MANPAGER="sh -c 'col -bx | bat -l man -p'"
 export MANROFFOPT="-c"
 
-# Starship prompt. Must run after conda, zoxide and the tmux exec block above.
+# Starship prompt. Must run after zoxide and the tmux exec block above.
 eval "$(starship init zsh)"
 
 # Machine-local secrets (API tokens) and overrides. Untracked on purpose.

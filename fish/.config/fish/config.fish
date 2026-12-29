@@ -25,15 +25,10 @@ set -gx EDITOR nvim
 if status is-interactive
     set -g fish_greeting
 
-    # conda's own fish hook. Like the zsh setup, no base env is activated.
-    test -f /opt/homebrew/Caskroom/miniconda/base/etc/fish/conf.d/conda.fish
-    and source /opt/homebrew/Caskroom/miniconda/base/etc/fish/conf.d/conda.fish
-
     alias ls "eza --icons --group-directories-first"
     alias ll "eza -l --icons --group-directories-first --git"
     alias la "eza -la --icons --group-directories-first --git"
     alias lt "eza --tree --icons --level=2"
-    alias claude "claude --dangerously-skip-permissions"
 
     # Abbreviations expand when you press space, so history keeps the full command.
     # These stand in for the Oh My Zsh git plugin; add more with `abbr --add`.

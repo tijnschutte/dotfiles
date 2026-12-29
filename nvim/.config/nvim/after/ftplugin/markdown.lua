@@ -12,6 +12,10 @@ vim.keymap.set('n', '<leader>mp', '<cmd>RenderMarkdown preview<cr>', { buffer = 
 -- Buffer-local group label, so <leader>m only shows up in which-key here.
 pcall(function() require('which-key').add { { '<leader>m', group = '[M]arkdown', buffer = 0 } } end)
 
+-- Plain paste: the global `p`/`P` re-indent, which strips the indent of code blocks.
+vim.keymap.set('n', 'p', 'p', { buffer = true, desc = 'Paste' })
+vim.keymap.set('n', 'P', 'P', { buffer = true, desc = 'Paste before' })
+
 -- No trailing-space highlight here: prettier strips trailing spaces on save anyway.
 vim.b.minitrailspace_disable = true
 

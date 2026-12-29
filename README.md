@@ -20,7 +20,6 @@ file's path here states where it lands — no install script decides that.
 | `btop` | `~/.config/btop` | system monitor; btop rewrites `btop.conf` on exit, so changed settings show up as diffs |
 | `lazygit` | `~/Library/Application Support/lazygit` | lazygit theme (its macOS config dir) |
 | `claude` | `~/.claude/hooks` | Claude Code hook scripts, plus `settings-hooks.json`, the `hooks` block for `~/.claude/settings.json` |
-| `zed` | `~/.config/zed` | editor, Vim mode; whole directory is linked because Zed saves by rename, which would replace a file symlink |
 
 ## Install
 
@@ -28,7 +27,7 @@ file's path here states where it lands — no install script decides that.
 git clone git@github.com:tijnschutte/dotfiles.git
 cd dotfiles
 brew bundle   # everything in Brewfile
-stow -t ~ nvim ghostty tmux sketchybar aerospace borders starship zsh fish zed bat git btop lazygit claude
+stow -t ~ nvim ghostty tmux sketchybar aerospace borders starship zsh fish bat git btop lazygit claude
 ./macos.sh    # Dock, menu bar, Spaces settings; log out after
 ```
 
@@ -54,7 +53,9 @@ git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 ```
 
 Secrets (API tokens) go in `~/.zshrc.local`, which `.zshrc` sources if present
-and which is never committed.
+and which is never committed. fish does not read that file: tmux panes get theirs
+from `~/.config/fish/local.fish`, one `set -gx NAME value` per line. Make both
+readable by you only: `chmod 600`.
 
 ## Notes
 
@@ -87,8 +88,10 @@ jq --slurpfile h ~/.claude/hooks/settings-hooks.json '.hooks = $h[0]' \
   ~/.claude/settings.json > /tmp/settings.json && mv /tmp/settings.json ~/.claude/settings.json
 ```
 
-This replaces the whole `hooks` block. After you change hooks in
-`settings.json`, update the copy: `jq .hooks ~/.claude/settings.json > ~/.claude/hooks/settings-hooks.json`.
+This replaces the whole `hooks` block, so run it on a new Mac only. Hooks for one
+machine or for work stay in `settings.json` and are left out of the tracked copy:
+this repo is public. After you change a shared hook in `settings.json`, make the
+same change in `settings-hooks.json` by hand.
 
 Optional, for the nvim config's full feature set: `d2` (diagrams), `mmdc`
 (mermaid). Mason installs the language servers and formatters on first start.

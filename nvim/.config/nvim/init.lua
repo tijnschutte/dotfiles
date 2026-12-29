@@ -38,6 +38,11 @@ vim.o.breakindent = true
 
 -- Enable undo/redo changes even after closing and reopening a file
 vim.o.undofile = true
+-- Undo files are plain text and outlive the edit, so keep secrets out of them.
+vim.api.nvim_create_autocmd({ 'BufReadPre', 'BufNewFile' }, {
+  pattern = { '.env', '.env.*', '*.env', '.zshrc.local', 'local.fish' },
+  callback = function() vim.opt_local.undofile = false end,
+})
 
 -- Case-insensitive searching UNLESS \C or one or more capital letters in the search term
 vim.o.ignorecase = true
@@ -693,47 +698,7 @@ require('lazy').setup({
     },
   },
 
-  -- These themes only configure themselves; none of them picks the active colorscheme.
-  -- That choice lives once, after lazy.setup at the bottom of this file.
-  {
-    'folke/tokyonight.nvim',
-    name = 'tokyonight',
-    priority = 1000,
-    config = function()
-      require('tokyonight').setup {
-        style = 'night',
-        transparent = true,
-        styles = {
-          sidebars = 'transparent',
-          floats = 'transparent',
-        },
-      }
-    end,
-  },
-  {
-    'rose-pine/neovim',
-    name = 'rose-pine',
-    priority = 1000,
-    config = function()
-      require('rose-pine').setup {
-        variant = 'moon',
-        styles = {
-          italic = false,
-          transparency = true,
-        },
-      }
-    end,
-  },
-  {
-    'projekt0n/github-nvim-theme',
-    name = 'github-theme',
-    priority = 1000,
-    config = function()
-      require('github-theme').setup {
-        options = { transparent = true },
-      }
-    end,
-  },
+  -- Only configures the theme; it is switched on after lazy.setup, at the bottom of this file.
   {
     'catppuccin/nvim',
     name = 'catppuccin',
@@ -865,7 +830,6 @@ require('lazy').setup({
     end,
   },
 
-  require 'kickstart.plugins.debug',
   require 'kickstart.plugins.lint',
   require 'kickstart.plugins.autopairs',
   require 'kickstart.plugins.gitsigns', -- adds gitsigns recommended keymaps
@@ -915,8 +879,7 @@ vim.api.nvim_create_autocmd('ColorScheme', {
   end,
 })
 
--- The active colorscheme. Set here, after lazy.setup, so every theme's setup() has
--- already run. Swap this one string: 'tokyonight-storm' | 'rose-pine-moon' | 'catppuccin'.
+-- The active colorscheme. Set here, after lazy.setup, so the theme's setup() has already run.
 vim.cmd.colorscheme 'catppuccin-mocha'
 
 -- The line beneath this is called `modeline`. See `:help modeline`
