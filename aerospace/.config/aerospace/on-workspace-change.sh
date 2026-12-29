@@ -14,6 +14,9 @@
 source "$HOME/.config/sketchybar/plugins/aerospace_cli.sh"
 
 for id in $(aero list-windows --monitor all --app-bundle-id com.electron.wispr-flow --format '%{window-id}' 2>/dev/null); do
+  # The float rule in ~/.aerospace.toml does not always hold: the overlay has turned up
+  # tiled, where it takes half the screen as an empty slot. Exits 1 when already floating.
+  aero layout --window-id "$id" floating >/dev/null 2>&1
   aero move-node-to-workspace --window-id "$id" "$AEROSPACE_FOCUSED_WORKSPACE" 2>/dev/null
 done
 

@@ -28,7 +28,16 @@ return {
     -- Sidebar file tree with a fuzzy filter box; replaces neo-tree (and netrw for `nvim .`).
     explorer = { enabled = true },
     -- Show dotfiles and gitignored files, as neo-tree did.
-    picker = { sources = { explorer = { hidden = true, ignored = true } } },
+    -- Caches and OS noise stay out of the tree: exclude wins over hidden/ignored.
+    picker = {
+      sources = {
+        explorer = {
+          hidden = true,
+          ignored = true,
+          exclude = { '__pycache__', '__init__.py', '.DS_Store', '*_cache', '.cache' },
+        },
+      },
+    },
     -- Floating prompt for vim.ui.input (LSP rename, explorer new file, ...).
     input = { enabled = true },
     -- Indent guides with the current scope highlighted; replaces indent-blankline.

@@ -1,0 +1,90 @@
+{
+  "PreToolUse": [
+    {
+      "matcher": "Bash",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "$HOME/.claude/hooks/git-main-guard.sh",
+          "timeout": 10
+        }
+      ]
+    }
+  ],
+  "SessionStart": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "command -v docker >/dev/null 2>&1 || exit 0; for c in $(docker ps -a --filter name=^tb-mcp- --format '{{.Names}}' 2>/dev/null); do kill -0 \"${c#tb-mcp-}\" 2>/dev/null || docker rm -f \"$c\" >/dev/null 2>&1; done; exit 0",
+          "timeout": 30
+        }
+      ]
+    },
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "$HOME/.claude/hooks/tmux-agent-state.sh clear",
+          "timeout": 5
+        }
+      ]
+    }
+  ],
+  "Notification": [
+    {
+      "matcher": "permission_prompt|elicitation_dialog",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "$HOME/.claude/hooks/tmux-agent-state.sh waiting",
+          "timeout": 5
+        }
+      ]
+    }
+  ],
+  "UserPromptSubmit": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "$HOME/.claude/hooks/tmux-agent-state.sh running",
+          "timeout": 5
+        }
+      ]
+    }
+  ],
+  "PostToolUse": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "$HOME/.claude/hooks/tmux-agent-state.sh running",
+          "timeout": 5
+        }
+      ]
+    }
+  ],
+  "Stop": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "$HOME/.claude/hooks/tmux-agent-state.sh done",
+          "timeout": 5
+        }
+      ]
+    }
+  ],
+  "SessionEnd": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "$HOME/.claude/hooks/tmux-agent-state.sh clear",
+          "timeout": 5
+        }
+      ]
+    }
+  ]
+}

@@ -20,10 +20,22 @@ macos-option-as-alt = true
 confirm-close-surface = false
 
 # Cmd shortcuts drive tmux instead of Ghostty tabs, which go unused since every window
-# runs tmux. Each sends the prefix (Ctrl+b = \x02) then the tmux key: c opens a window,
-# 1-9 jump to one. Digits are bound twice because the defaults bind both the logical
-# key (super+1) and the physical one (super+digit_1); either would otherwise still win.
-keybind = super+t=text:\x02c
+# runs tmux. The first five send a private escape sequence that tmux maps to a command
+# (user-keys in .tmux.conf): new window, split right, split down, close pane (asks y/n),
+# rename window.
+# tmux has no prefix binding for those, so these keys are the only way to do them.
+keybind = super+t=csi:5;30012~
+keybind = super+d=csi:5;30013~
+keybind = super+shift+d=csi:5;30014~
+keybind = super+w=csi:5;30015~
+keybind = super+r=csi:5;30016~
+# The rest send the prefix (Ctrl+b = \x02) then the tmux key: p and n step through
+# windows, z zooms the pane, 1-9 jump to a window. Digits are bound twice because the
+# defaults bind both the logical key (super+1) and the physical one (super+digit_1);
+# either would otherwise still win.
+keybind = super+shift+[=text:\x02p
+keybind = super+shift+]=text:\x02n
+keybind = super+shift+enter=text:\x02z
 keybind = super+1=text:\x021
 keybind = super+digit_1=text:\x021
 keybind = super+2=text:\x022

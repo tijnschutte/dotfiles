@@ -19,7 +19,7 @@ file's path here states where it lands — no install script decides that.
 | `git` | `~/.config/git/config` | delta as git pager; identities stay in untracked `~/.gitconfig` |
 | `btop` | `~/.config/btop` | system monitor; btop rewrites `btop.conf` on exit, so changed settings show up as diffs |
 | `lazygit` | `~/Library/Application Support/lazygit` | lazygit theme (its macOS config dir) |
-| `claude` | `~/.claude/hooks` | Claude Code hook scripts; `~/.claude/settings.json` stays untracked and calls them |
+| `claude` | `~/.claude/hooks` | Claude Code hook scripts, plus `settings-hooks.json`, the `hooks` block for `~/.claude/settings.json` |
 | `zed` | `~/.config/zed` | editor, Vim mode; whole directory is linked because Zed saves by rename, which would replace a file symlink |
 
 ## Install
@@ -68,6 +68,20 @@ unrelated metrics.
 
 `borders` is started by `.aerospace.toml` at login and reads `bordersrc`.
 After editing it, run `~/.config/borders/bordersrc` to apply the change live.
+
+`~/.claude/settings.json` is a real file, not a symlink. Claude Code rewrites it,
+and a symlinked settings file has had reported bugs (failed writes through
+relative symlinks, ignored deny rules). After `stow -t ~ claude`, copy the hooks
+into it:
+
+```sh
+[ -f ~/.claude/settings.json ] || echo '{}' > ~/.claude/settings.json
+jq --slurpfile h ~/.claude/hooks/settings-hooks.json '.hooks = $h[0]' \
+  ~/.claude/settings.json > /tmp/settings.json && mv /tmp/settings.json ~/.claude/settings.json
+```
+
+This replaces the whole `hooks` block. After you change hooks in
+`settings.json`, update the copy: `jq .hooks ~/.claude/settings.json > ~/.claude/hooks/settings-hooks.json`.
 
 Optional, for the nvim config's full feature set: `d2` (diagrams), `prettier`
 (formatting), `mmdc` (mermaid).

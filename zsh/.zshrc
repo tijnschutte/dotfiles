@@ -8,7 +8,8 @@ typeset -U path PATH
 # later windows join it as a grouped session (own current-window, shared panes) so
 # each screen can browse a different tmux window. destroy-unattached is scoped to
 # the grouped session only, so closing that window cleans it up but "main" survives.
-if [ -z "$TMUX" ] && [ "$TERM_PROGRAM" = "ghostty" ]; then
+# cmux also reports TERM_PROGRAM=ghostty; skip it there since its workspaces replace tmux.
+if [ -z "$TMUX" ] && [ -z "$CMUX_WORKSPACE_ID" ] && [ "$TERM_PROGRAM" = "ghostty" ]; then
   if tmux has-session -t main 2>/dev/null; then
     exec tmux new-session -t main \; set-option destroy-unattached on
   else

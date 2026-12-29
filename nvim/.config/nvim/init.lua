@@ -867,7 +867,7 @@ require('lazy').setup({
         html = { 'prettier' },
         json = { 'prettier' },
         yaml = { 'prettier' },
-        python = { 'ruff_format' },
+        python = { 'ruff_fix', 'ruff_format' },
         go = { 'goimports', 'gofumpt' },
         markdown = { 'prettier' },
       },
