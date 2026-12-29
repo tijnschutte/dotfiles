@@ -46,6 +46,13 @@ git clone https://github.com/zsh-users/zsh-autosuggestions ~/.oh-my-zsh/custom/p
 git clone https://github.com/zsh-users/zsh-syntax-highlighting ~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting
 ```
 
+`tmux/.tmux.conf` loads its plugins through tpm. Clone it, then press
+`Ctrl+b` `I` inside tmux to install them:
+
+```sh
+git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+```
+
 Secrets (API tokens) go in `~/.zshrc.local`, which `.zshrc` sources if present
 and which is never committed.
 
@@ -83,8 +90,8 @@ jq --slurpfile h ~/.claude/hooks/settings-hooks.json '.hooks = $h[0]' \
 This replaces the whole `hooks` block. After you change hooks in
 `settings.json`, update the copy: `jq .hooks ~/.claude/settings.json > ~/.claude/hooks/settings-hooks.json`.
 
-Optional, for the nvim config's full feature set: `d2` (diagrams), `prettier`
-(formatting), `mmdc` (mermaid).
+Optional, for the nvim config's full feature set: `d2` (diagrams), `mmdc`
+(mermaid). Mason installs the language servers and formatters on first start.
 
 ## Licence
 

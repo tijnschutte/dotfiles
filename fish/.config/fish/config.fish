@@ -1,15 +1,14 @@
-# Trial port of zsh/.zshrc. zsh stays the login shell; start this with `fish`.
+# The shell inside tmux panes (default-shell in .tmux.conf). zsh stays the login shell.
 # Not ported: the Ghostty tmux auto-start (lives in .zshrc) and the `nvm` command
 # (a bash function). Node still comes from nvm's folder, see below.
 
-# Login shells only: a fish started from zsh or tmux already has brew on PATH.
+# Login shells only, which includes tmux panes. A fish started by hand inherits PATH.
 if status is-login
     /opt/homebrew/bin/brew shellenv | source
 end
 
 # fish_add_path skips entries already on PATH, like zsh's typeset -U.
 fish_add_path -m $HOME/.local/bin
-fish_add_path -m /opt/homebrew/opt/openjdk@17/bin
 fish_add_path -m (go env GOPATH)/bin
 fish_add_path -m /opt/homebrew/opt/python@3.11/libexec/bin
 
@@ -22,7 +21,6 @@ if set -q nvm_match[1]
 end
 
 set -gx EDITOR nvim
-set -gx JAVA_HOME /opt/homebrew/opt/openjdk@17
 
 if status is-interactive
     set -g fish_greeting

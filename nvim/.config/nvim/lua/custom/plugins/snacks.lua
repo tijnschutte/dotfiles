@@ -15,7 +15,9 @@ return {
     -- because python/markdown ftplugins map ]] [[ per buffer and would win over a global map.
     vim.api.nvim_create_autocmd('LspAttach', {
       callback = function(ev)
-        local map = function(lhs, dir, desc) vim.keymap.set('n', lhs, function() Snacks.words.jump(dir * vim.v.count1) end, { buffer = ev.buf, desc = desc }) end
+        local map = function(lhs, dir, desc)
+          vim.keymap.set('n', lhs, function() Snacks.words.jump(dir * vim.v.count1) end, { buffer = ev.buf, desc = desc })
+        end
         map(']]', 1, 'Next reference')
         map('[[', -1, 'Previous reference')
       end,

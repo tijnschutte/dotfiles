@@ -14,6 +14,8 @@ brew "fzf"
 brew "go"          # .zshrc runs `go env GOPATH` on every shell
 brew "python@3.11" # .zshrc puts it first on PATH
 brew "tmux"
+brew "cbonsai"     # .zshrc draws it before the first tmux session
+brew "jq"          # Claude Code hooks in claude/
 
 # nvim
 brew "neovim"
@@ -21,6 +23,7 @@ brew "ripgrep"
 brew "fd"
 brew "tree-sitter-cli"
 brew "lazygit"     # snacks <leader>gg
+brew "markdownlint-cli" # nvim-lint, markdown files
 
 # Catppuccin-themed CLI tools: bat/, git/ (delta), btop/
 brew "bat"

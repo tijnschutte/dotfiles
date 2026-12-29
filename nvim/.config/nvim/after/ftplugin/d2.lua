@@ -1,9 +1,7 @@
 -- D2 diagrams: live browser preview and one-off SVG export.
 -- Requires the `d2` CLI (brew install d2).
 
-local function watching()
-  return vim.b.d2_watch_job and vim.fn.jobwait({ vim.b.d2_watch_job }, 0)[1] == -1
-end
+local function watching() return vim.b.d2_watch_job and vim.fn.jobwait({ vim.b.d2_watch_job }, 0)[1] == -1 end
 
 -- `d2 --watch` serves the diagram and reloads the browser on every save.
 -- `--scale 1` turns off D2's fit-to-screen default, which emits an SVG with no
@@ -17,14 +15,10 @@ local function toggle_watch()
   end
 
   local file = vim.api.nvim_buf_get_name(0)
-  if file == '' then
-    return vim.notify('d2: save the buffer first', vim.log.levels.WARN)
-  end
+  if file == '' then return vim.notify('d2: save the buffer first', vim.log.levels.WARN) end
 
   vim.b.d2_watch_job = vim.fn.jobstart({ 'd2', '--watch', '--scale', '1', file }, {
-    on_exit = function()
-      vim.b.d2_watch_job = nil
-    end,
+    on_exit = function() vim.b.d2_watch_job = nil end,
   })
   vim.notify('d2: watching ' .. vim.fn.fnamemodify(file, ':t'), vim.log.levels.INFO)
 end

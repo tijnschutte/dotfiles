@@ -148,7 +148,7 @@ function __icon_map() {
         icon_result=":blitzit:"
         ;;
    "Bluetooth File Exchange")
-        icon_result=":bluetooth_file_exchange:"
+        icon_result=":bluetooth:"
         ;;
    "BluOS Controller")
         icon_result=":bluos_controller:"
@@ -451,7 +451,7 @@ function __icon_map() {
         icon_result=":gimp:"
         ;;
    "GitHub Desktop")
-        icon_result=":git_hub:"
+        icon_result=":github:"
         ;;
    "Godot")
         icon_result=":godot:"
@@ -1144,7 +1144,7 @@ function __icon_map() {
         icon_result=":summoners_war:"
         ;;
    "superProductivity")
-        icon_result=":superproductivity:"
+        icon_result=":super_productivity:"
         ;;
    "Surfshark")
         icon_result=":surfshark:"
@@ -1240,7 +1240,7 @@ function __icon_map() {
         icon_result=":trello:"
         ;;
    "TV")
-        icon_result=":tv:"
+        icon_result=":apple_tv:"
         ;;
    "Twingate")
         icon_result=":twingate:"
