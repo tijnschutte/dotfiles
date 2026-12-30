@@ -2,33 +2,20 @@
 
 "$schema" = 'https://starship.rs/config-schema.json'
 
-# Minimal two-liner:
-#   dotfiles on  master [!?] (env)
-#   $
-# Modules not listed here never render, so new tools stay off the line until
-# added explicitly. Only listed modules need a table below.
-format = "$directory$git_branch$git_status$python$cmd_duration$line_break$character"
-add_newline = true
+# One line: repo branch $
+# Modules not listed here never render.
+format = "$directory$git_branch$character"
+add_newline = false
 
 [character]
 success_symbol = '[\$](bold green)'
 error_symbol = '[\$](bold red)'
 
+# Inside a repo the path starts at the repo name.
 [directory]
 truncation_length = 4
 truncate_to_repo = true
-read_only = " 󰌾"
+read_only = ""
 
 [git_branch]
-# \uF418 is the Nerd Font git-branch glyph, written as an escape so editors
-# that cannot display private-use characters do not silently drop it.
-symbol = "\uF418 "
-
-# Only the venv name, no interpreter version.
-[python]
-format = '([\($virtualenv\)]($style) )'
-
-# Shows how long the last command took when it exceeds 2s.
-[cmd_duration]
-min_time = 2_000
-format = "took [$duration]($style) "
+format = '[$branch]($style) '
